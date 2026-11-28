@@ -261,3 +261,45 @@ print(pdf_request)
 # -----------------------------------------------------------------------------------------------------------------
 
 # Quick Quiz
+
+""" 
+    1. In def greet(name), what is name?
+
+        Ans: Parameter
+
+    2. In greet('Sathish'), what is 'Sathish'?
+
+        Ans: Argument
+
+    3. What is returned if there is no explicit return value?
+
+        Ans: None
+
+    4. What should you use when another function needs the result?
+
+        Ans: return
+
+    5. What does *args collect?
+
+        Ans: Extra positional arguments in a tuple
+
+    6. What does **kwargs collect?
+
+        Ans: Extra keyword arguments in a dictionary
+
+    7. Can a function return a dictionary?
+
+        Ans: Yes
+
+    8. What happens immediately after return executes?
+
+        Ans: The current function call ends
+        
+    9. What is a safe default for a parameter that may need a new list?
+
+        Ans: None, then create the list inside
+        
+    10. Why are dictionary outputs useful for tools?
+
+        Ans: Named fields make outputs explicit and predictable
+"""
