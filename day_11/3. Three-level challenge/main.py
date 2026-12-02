@@ -19,7 +19,7 @@ def divide(a, b):
 print(divide(10, 2))
 print(divide(10, 0))
 
-print()
+print() # -------------------------------------------------------------------------------------------
 
 # Level 2 - Input + validation
 
@@ -50,7 +50,7 @@ except ZeroDivisionError:
 else:
     print("Result:", result)
 
-print()
+print() # -------------------------------------------------------------------------------------------
 
 # Level 3 - Agent-style tool response
 
