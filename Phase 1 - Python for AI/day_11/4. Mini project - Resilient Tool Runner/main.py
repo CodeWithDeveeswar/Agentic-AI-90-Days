@@ -2,28 +2,20 @@
 
 # Mini project - Resilient Tool Runner
 
+# Build a small program with two tools: calculator_tool and file_reader_tool. 
+# The user chooses a tool and provides inputs. 
+# Your runner should catch known errors, return structured success/failure dictionaries, 
+# and use a final top-level handler so the program does not crash unexpectedly.
+
 # Custom Exception
 class ToolExecutionError(Exception):
     pass
 
 # Calculator Tool
-def calculator_tool():
+def calculator_tool(a, b, operation):
     try:
-        a = float(input("Enter first number: "))
-        b = float(input("Enter second number: "))
-
-        operation = input(
-            "Enter operation (add/subtract/multiply/divide): "
-        ).lower()
-
         if operation == "add":
             result = a + b
-
-        elif operation == "subtract":
-            result = a - b
-
-        elif operation == "multiply":
-            result = a * b
 
         elif operation == "divide":
             result = a / b
@@ -38,7 +30,7 @@ def calculator_tool():
             "error": None
         }
 
-    except (ValueError, ZeroDivisionError) as error:
+    except (ZeroDivisionError, ValueError) as error:
         return {
             "ok": False,
             "tool": "calculator",
@@ -47,9 +39,7 @@ def calculator_tool():
         }
 
 # File Reader Tool
-def file_reader_tool():
-    filename = input("Enter filename: ")
-
+def file_reader_tool(filename):
     try:
         with open(filename, "r", encoding="utf-8") as file:
             content = file.read()
@@ -69,75 +59,54 @@ def file_reader_tool():
             "error": str(error)
         }
 
-# Stretch Goal: Simulated Service
-def call_service():
-    raise TimeoutError("Temporary timeout")
-
-# Retry Helper
-def retry_service():
-    for attempt in range(3):
-        try:
-            result = call_service()
-
-            return {
-                "ok": True,
-                "tool": "retry",
-                "result": result,
-                "error": None
-            }
-
-        except TimeoutError as error:
-            print(f"Attempt {attempt + 1} failed:", error)
-
-    return {
-        "ok": False,
-        "tool": "retry",
-        "result": None,
-        "error": "All retry attempts failed"
-    }
-
-# Main Runner
-def main():
+# Run Selected Tool
+def run_tool():
     try:
-        tool = input(
-            "Choose tool (calculator/file_reader/retry): "
-        ).lower()
+        tool_name = input("Choose tool (calculator/file_reader): ")
 
-        if tool == "calculator":
-            result = calculator_tool()
+        if tool_name == "calculator":
+            a = int(input("Enter first number: "))
+            b = int(input("Enter second number: "))
+            operation = input("Enter operation (add/divide): ")
 
-        elif tool == "file_reader":
-            result = file_reader_tool()
+            return calculator_tool(a, b, operation)
 
-        elif tool == "retry":
-            result = retry_service()
+        elif tool_name == "file_reader":
+            filename = input("Enter filename: ")
+
+            return file_reader_tool(filename)
 
         else:
-            raise ToolExecutionError("Unknown tool selected")
+            raise ToolExecutionError(f"Unknown tool: {tool_name}")
 
     except ToolExecutionError as error:
-        result = {
+        return {
             "ok": False,
-            "tool": tool,
+            "tool": tool_name,
             "result": None,
             "error": str(error)
         }
 
-    print("\nTool Response:")
-    print(result)
-
-# Final Top-Level Exception Handler
-if __name__ == "__main__":
-    try:
-        main()
-
-    except Exception as error:
-        print({
+    except ValueError as error:
+        return {
             "ok": False,
-            "tool": "runner",
+            "tool": "calculator",
             "result": None,
             "error": str(error)
-        })
+        }
 
-    finally:
-        print("\nApplication execution finished")
+    except Exception as error:
+        return {
+            "ok": False,
+            "tool": "unknown",
+            "result": None,
+            "error": str(error)
+        }
+
+# Top-Level Error Handling
+try:
+    result = run_tool()
+    print(result)
+
+except Exception as error:
+    print("Unexpected error:", error)
