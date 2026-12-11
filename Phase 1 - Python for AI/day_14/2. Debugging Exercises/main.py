@@ -18,6 +18,8 @@ load_dotenv()
 
 print(os.getenv("MODEL_NAME"))
 
+print() # ----------------------------------------------------------------------------------
+
 # Debug 2: Why might this still use the wrong Python?
 
 # pip install pydantic
@@ -29,6 +31,8 @@ print(os.getenv("MODEL_NAME"))
 
 # python -m pip install pydantic
 # python app.py
+
+# ------------------------------------------------------------------------------------------
 
 # Debug 3: What is dangerous here?
 

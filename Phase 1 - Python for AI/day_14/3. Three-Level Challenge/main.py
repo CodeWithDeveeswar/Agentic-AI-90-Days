@@ -16,7 +16,7 @@ model_name = os.getenv("MODEL_NAME")
 
 print("Model Name:", model_name)
 
-print()
+print() # -------------------------------------------------------------
 
 # Level 2 - Modify
 
@@ -47,7 +47,7 @@ config = load_config()
 
 print(config)
 
-print()
+print() # -------------------------------------------------------------
 
 # Level 3 - Agentic AI Challenge
 
