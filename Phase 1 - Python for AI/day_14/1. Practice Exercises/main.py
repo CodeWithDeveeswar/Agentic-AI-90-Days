@@ -65,6 +65,9 @@
 
 # Exercise 6 - Create a .env file with MODEL_NAME and TEMPERATURE.
 
+# MODEL_NAME=llama3
+# TEMPERATURE=0.7
+
 # -------------------------------------------------------------------------------------
 
 # Exercise 7 - Load those values using load_dotenv() and os.getenv().
@@ -100,9 +103,17 @@ print() # ----------------------------------------------------------------------
 
 # Exercise 9 - Create a .gitignore that ignores .env, .venv, and __pycache__.
 
+# .venv/
+# .env
+# __pycache__/
+
 # -------------------------------------------------------------------------------------
 
 # Exercise 10 - Create .env.example without any real secret.
+
+# API_KEY=your_api_key_here
+# MODEL_NAME=llama3
+# TEMPERATURE=0.7
 
 # -------------------------------------------------------------------------------------
 

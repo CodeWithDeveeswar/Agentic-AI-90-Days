@@ -21,8 +21,8 @@ def load_settings():
         raise RuntimeError("API_KEY is required")
 
     return Settings(
-        model_name=os.getenv("MODEL_NAME", "llama3"),
-        temperature=float(os.getenv("TEMPERATURE", "0.7")),
-        max_tokens=int(os.getenv("MAX_TOKENS", "500")),
+        model_name=os.getenv("MODEL_NAME"),
+        temperature=float(os.getenv("TEMPERATURE")),
+        max_tokens=int(os.getenv("MAX_TOKENS")),
         api_key=api_key
     )
